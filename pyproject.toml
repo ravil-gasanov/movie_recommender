@@ -1,0 +1,42 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "movie_recommender"
+version = "0.0.1"
+description = "A short description of the project."
+authors = [
+  { name = "ravil" },
+]
+
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    
+]
+dependencies = [
+    "numpy>=2.2.6",
+    "pandas>=2.3.2",
+    "pip",
+    "pytest",
+    "python-dotenv",
+    "requests>=2.32.5",
+    "ruff",
+    "scikit-learn>=1.7.1",
+]
+requires-python = "~=3.10.0"
+
+
+[tool.ruff]
+line-length = 99
+src = ["movie_recommender"]
+include = ["pyproject.toml", "movie_recommender/**/*.py"]
+
+[tool.ruff.lint]
+extend-select = ["I"]  # Add import sorting
+
+[tool.ruff.lint.isort]
+known-first-party = ["movie_recommender"]
+force-sort-within-sections = true
+
